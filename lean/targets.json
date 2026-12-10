@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-123010-E226-kotesovec-a229571-one-defect-king-grid-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ count colorings of an $n\\times n$ array with colors $0,1,2,3$. Join horizontally, vertically or diagonally adjacent cells, including both diagonal directions. Count each unordered pair once. A coloring is counted if exactly one such pair is monochromatic and the colors that appear are first introduced in the order $0,1,2,3$ when the cells are read row by row, from left to right within each row.\n\nDoes the following recurrence hold for every integer $n\\ge 9$?\n\n$$\n\\begin{aligned}\na(n)={}&9a(n-1)-33a(n-2)+63a(n-3)\\\\\n      &-66a(n-4)+36a(n-5)-8a(n-6).\n\\end{aligned}\n$$",
+          "title": "Kotesovec’s recurrence for one-defect king-grid colorings (OEIS A229571)",
+          "value": "Six previous counts determine the exact count on each square of side length at least nine."
+        },
+        "zh": {
+          "statement": "令 $a(n)$ 为用颜色 $0,1,2,3$ 给 $n\\times n$ 方格阵列着色的计数。连接横向、纵向或沿任一对角线方向相邻的格子，每对相邻格子只计一次。只计恰有一对相邻格子同色的着色。按从上到下逐行、行内从左到右的顺序读取格子时，实际用到的颜色须按 $0,1,2,3$ 的顺序依次首次出现。\n\n对每个整数 $n\\ge 9$，下列递推是否成立？\n\n$$\n\\begin{aligned}\na(n)={}&9a(n-1)-33a(n-2)+63a(n-3)\\\\\n      &-66a(n-4)+36a(n-5)-8a(n-6).\n\\end{aligned}\n$$",
+          "title": "Kotesovec 关于恰有一个缺陷的王步方格着色数的递推猜想（OEIS A229571）",
+          "value": "这条递推用前六个计数精确确定每个边长至少为九的方阵的着色数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vaclav Kotesovec"
+        ],
+        "locator": "OEIS A229571, FORMULA (%F), the line beginning “Empirical (for n>=9)” credited to Vaclav Kotesovec on 14 February 2014. NAME (%N) defines the arrays and color order, and COMMENTS (%C) identifies the diagonal of A229578.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin registered the counting sequence in 2013. Vaclav Kotesovec contributed the empirical recurrence on 14 February 2014. TrureTuring issue #30641 registers the same assertion. The pinned Lean declaration HardinA229571.result proves it for the literal count at every n ≥ 9.",
+        "revision": "433a62c09d390813b951fb19d039e1c43fac0057",
+        "sha256": "44ff0107d66acd435679e2a028ef60d4a71a6f3e0197ba1192cb55dc37833304"
+      },
+      "state": "preparing",
+      "target_digest": "19a0195c5299da54d64c4c8413001cc914494e2a93ccd26ba5e8e38b953af209"
+    }
+  }
 }
