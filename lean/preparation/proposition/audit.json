@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the first stated index, the square has side nine and the six previous squares have sides eight through three.",
+      "clause": "square-and-palette",
+      "conclusion": "The indexed integer in the recurrence is the cardinality of the admissible functions for the square at that index.",
+      "definitions": "Cell is the product of the finite row and column sets. The target specializes the rectangular count to two equal dimensions, and its coloring codomain is Fin four.",
+      "dependencies": "The calling definition uses the finite product grid and the local counting subtype. The statement imports Mathlib for these objects.",
+      "hypotheses": "The grid size comes from the sequence index. The four colors are available, with admissibility governed by the defect and first-appearance conditions.",
+      "nonvacuity": "The OEIS data list a positive count for side nine, and the value is defined by a finite collection of colorings at every side.",
+      "quantifiers": "The index ranges over every natural square side length in the published range. A coloring assigns one of four labels to each cell.",
+      "scope_and_credit": "The NAME and COMMENTS fields of Hardin’s sequence supply the square count and identify it as the diagonal of the rectangular table.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Bonds beyond either side of the array are absent. A dimension of one leaves its increment index empty.",
+      "clause": "free-king-bonds",
+      "conclusion": "The displacement and the index of the smaller row or column identify the edge uniquely, so the constructors count each unordered neighbor pair once.",
+      "definitions": "The endpoints preserve a row or column for horizontal and vertical edges, and move one step in both coordinates for the two diagonal directions.",
+      "dependencies": "The local lo and hi maps take a bounded index and its successor into the same cell coordinate type.",
+      "hypotheses": "Each increment starts at an index in the corresponding dimension minus one. Both endpoints lie inside the finite rectangle.",
+      "nonvacuity": "Every square in the recurrence, including each lagged square, contains horizontal, vertical and both diagonal kinds of bond.",
+      "quantifiers": "The four constructor families index every adjacent unordered pair with the corresponding admissible row and column values.",
+      "scope_and_credit": "These are the four adjacency directions in the NAME fields of Hardin’s square sequence and its associated rectangular table.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A boundary bond is eligible whenever both endpoints exist, and is subject to the same global uniqueness condition as an interior bond.",
+      "clause": "one-monochromatic-bond",
+      "conclusion": "The existential uniqueness condition retains a coloring with one monochromatic bond and excludes a coloring with zero or with multiple monochromatic bonds.",
+      "definitions": "A bond is monochromatic precisely when the coloring gives its two endpoint cells equal values.",
+      "dependencies": "This clause depends on the local endpoint maps and equality on the finite color labels. It is a conjunct of the counting subtype.",
+      "hypotheses": "The coloring is a function on the full grid with four available colors, and its source count imposes canonical first appearances as a further condition.",
+      "nonvacuity": "The OEIS data give positive counts on squares in the applicable range, so the filter describes a count with actual admissible configurations.",
+      "quantifiers": "For each candidate coloring, the uniqueness quantifier ranges over all bonds, across all four directions.",
+      "scope_and_credit": "The interpretation matches the exactly one mistake condition in the NAME field of the original Hardin sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first cell no earlier position exists, so its color is the first label. At subsequent cells repeated labels remain allowed.",
+      "clause": "row-major-canonical-count",
+      "conclusion": "Each coloring satisfying both filters contributes once. Selecting the first-appearance representative accounts for renaming of colors while preserving the cell positions.",
+      "definitions": "The row-major equivalence enumerates cells with the column index changing fastest, and the subtype cardinality counts position-labelled functions.",
+      "dependencies": "The count uses the finite row-major product equivalence, the ordering of four labels, and subtype cardinality.",
+      "hypotheses": "Every newly seen label is next in the initial segment of available labels. An unused label above all used labels requires no occurrence.",
+      "nonvacuity": "A coloring determines its first-appearance order on its used labels, and replacing those labels by the initial segment gives a canonical representative.",
+      "quantifiers": "For every word position and each smaller color label, there must exist an earlier position where that label occurs.",
+      "scope_and_credit": "Hardin’s NAME supplies the row-major convention. The formalization spells out how the order applies to used labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every reference index is at least three on the published range, and natural subtraction on these indices returns the ordinary predecessor.",
+      "clause": "free-boundary-and-integer-domain",
+      "conclusion": "Signed subtraction and addition in the displayed recurrence are operations on integers, which gives the usual interpretation of its negative terms.",
+      "definitions": "The local count is natural-valued. The integer sequence in the proposition is defined by casting each square count to the integers.",
+      "dependencies": "This clause uses the bounded edge indices, the counting subtype on the finite function space, and the cast from naturals to integers.",
+      "hypotheses": "The grid has free boundaries and fixed cell positions. The color order constrains labels that appear and permits an unused final segment of labels.",
+      "nonvacuity": "The integer cast preserves the actual cardinalities, and side nine gives a concrete instance of the equality question.",
+      "quantifiers": "Each instance uses the canonical count at one side length and its six predecessor side lengths in a single integer equality.",
+      "scope_and_credit": "The frozen assumptions give the count conventions and the domain of arithmetic for the empirical relation attributed to Kotesovec.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At side nine the premise holds and the smallest lag is three. Side eight falls outside the asserted range.",
+      "clause": "universal-six-step-equality",
+      "conclusion": "The conclusion is equality with the signed six-term sum in the published order, proving the positive proposition when it holds.",
+      "definitions": "Every lag uses the square count evaluated at that lag, so both dimensions change together throughout the recurrence.",
+      "dependencies": "The frozen proposition refers to its own literal count. The separately cited fixed theorem proves the same equality for the corresponding canonical count.",
+      "hypotheses": "The sole numeric premise is that the side length is at least nine. Neither the source nor the target assumes a prior equality between counts.",
+      "nonvacuity": "The threshold has an admissible witness at nine. The claim requires an equality for arbitrarily large square sizes beyond the tabulated data.",
+      "quantifiers": "The universal quantifier covers every integer at least nine. Via the integer interpretation of a natural side length, Lean uses exactly the same index range.",
+      "scope_and_credit": "The empirical line is credited to Vaclav Kotesovec on 14 February 2014. The fixed Trureturing theorem supplies the later formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b56588bf03c1cdda775695b9d34d7834df5e62e649062d8204246d55a13319a5",
+  "repository": "lean4human/L4H-20261210-123010-E226-kotesovec-a229571-one-defect-king-grid-recurrence",
+  "reviewer_operation": "site-review-UcqGJkhUzrgAWuMmO2sIzPzAFmRYt6p16WYk_gu8o_0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen OEIS copy has one empirical FORMULA line, attributed to Kotesovec and explicitly starting at side nine. Its NAME and COMMENTS specify the four-color canonical square count and its diagonal identification. The clauses cover the square size, palette, free king adjacency, unique monochromatic bond, row-major normalization, fixed cell positions and the entire signed equality. The rectangular width-specific claims have independent source text in A229578 and companion entries. The Trureturing register and fixed proof refer to the same positive diagonal assertion.",
+  "source_digest": "44ff0107d66acd435679e2a028ef60d4a71a6f3e0197ba1192cb55dc37833304",
+  "target_id": "proposition"
+}
