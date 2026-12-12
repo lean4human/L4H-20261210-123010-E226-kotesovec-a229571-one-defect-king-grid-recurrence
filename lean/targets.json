@@ -24,6 +24,30 @@
           "value": "这条递推用前六个计数精确确定每个边长至少为九的方阵的着色数。"
         }
       },
+      "review": {
+        "boundary_cases": "Finite edge indices enforce the free boundary on all sides. At side nine, all six earlier indices are valid and the smallest is three.",
+        "correspondence": {
+          "conclusion": "The square count equals the prescribed signed integer combination of its six immediately preceding square counts.",
+          "correspondence": "The grid, palette, adjacency, exact defect count, first appearances, all six signed terms and the inclusive lower bound agree across the original, frozen statement and Lean proposition.",
+          "definitions": "Cells are distinct positions. Four finite edge families realize the four free-boundary king adjacencies. The filters retain exactly one monochromatic bond and impose canonical row-major first appearances.",
+          "hypotheses": "Each side length is a natural at least nine. Colors belong to the four available labels, with their first appearances ordered and unused labels permitted.",
+          "reviewer": "site-review-UcqGJkhUzrgAWuMmO2sIzPzAFmRYt6p16WYk_gu8o_0",
+          "scope": "The target asks the empirical diagonal recurrence of A229571. The independently stated fixed-width recurrences belong to A229578 and its companion sources. The frozen target carries the positive proposition.",
+          "source_statement": "The original OEIS entry defines a literal count of canonical square colorings with one mistake and prints a single empirical recurrence from side length nine."
+        },
+        "dependencies": "The target uses Mathlib finite types, finite product indexing, cardinality and integer arithmetic. The pinned Trureturing theorem is a separate proof reference.",
+        "domains": "The grid is a finite product and a coloring is a finite function with four possible labels. Counting takes a natural cardinality. Recurrence arithmetic uses integer casts of the counts.",
+        "evidence": {
+          "audit_sha256": "6513129e588f8a27706c4b6eafd599148ceee28aec49b301d8d9459af9658103",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b56588bf03c1cdda775695b9d34d7834df5e62e649062d8204246d55a13319a5"
+        },
+        "nonvacuity": "The lower bound allows the concrete instance at side nine. The OEIS table gives a positive ninth count, and the recurrence requires every later side length as well.",
+        "preparer": "site-publication-433a62c09d390813b951fb19d039e1c43fac0057",
+        "reviewer": "site-review-UcqGJkhUzrgAWuMmO2sIzPzAFmRYt6p16WYk_gu8o_0",
+        "source_sha256": "44ff0107d66acd435679e2a028ef60d4a71a6f3e0197ba1192cb55dc37833304",
+        "target_digest": "19a0195c5299da54d64c4c8413001cc914494e2a93ccd26ba5e8e38b953af209"
+      },
       "source": {
         "authors": [
           "Vaclav Kotesovec"
@@ -34,7 +58,7 @@
         "revision": "433a62c09d390813b951fb19d039e1c43fac0057",
         "sha256": "44ff0107d66acd435679e2a028ef60d4a71a6f3e0197ba1192cb55dc37833304"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "19a0195c5299da54d64c4c8413001cc914494e2a93ccd26ba5e8e38b953af209"
     }
   }
