@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)$ count colorings of an $n\\times n$ array with colors $0,1,2,3$.",
+      "id": "square-and-palette",
+      "lean_fragment": "noncomputable def HardinA229571Target.count (n k : ℕ) : ℕ :=\n  Nat.card {f : HardinA229571Target.Cell n k → Fin 4 //\n    HardinA229571Target.OneDefect f ∧ HardinA229571Target.normal f}\n\n/-- The empirical sixth-order recurrence of OEIS A229571. -/\ndef wishpool_target_prop : Prop :=\n  let a : ℕ → ℤ := fun m => (HardinA229571Target.count m m : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Join horizontally, vertically or diagonally adjacent cells, including both diagonal directions. Count each unordered pair once.",
+      "id": "free-king-bonds",
+      "lean_fragment": "inductive HardinA229571Target.Edge (n k : ℕ)\n  | H (i : Fin n) (j : Fin (k - 1))\n  | V (i : Fin (n - 1)) (j : Fin k)\n  | D (i : Fin (n - 1)) (j : Fin (k - 1))\n  | A (i : Fin (n - 1)) (j : Fin (k - 1))\n\ndef HardinA229571Target.lo {n : ℕ} (i : Fin (n - 1)) : Fin n :=\n  ⟨i.val, by omega⟩\n\ndef HardinA229571Target.hi {n : ℕ} (i : Fin (n - 1)) : Fin n :=\n  ⟨i.val + 1, by omega⟩\n\ndef HardinA229571Target.firstCell {n k : ℕ} :\n    HardinA229571Target.Edge n k → HardinA229571Target.Cell n k\n  | .H i j => (i, HardinA229571Target.lo j)\n  | .V i j => (HardinA229571Target.lo i, j)\n  | .D i j => (HardinA229571Target.lo i, HardinA229571Target.lo j)\n  | .A i j => (HardinA229571Target.lo i, HardinA229571Target.hi j)\n\ndef HardinA229571Target.secondCell {n k : ℕ} :\n    HardinA229571Target.Edge n k → HardinA229571Target.Cell n k\n  | .H i j => (i, HardinA229571Target.hi j)\n  | .V i j => (HardinA229571Target.hi i, j)\n  | .D i j => (HardinA229571Target.hi i, HardinA229571Target.hi j)\n  | .A i j => (HardinA229571Target.hi i, HardinA229571Target.lo j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A coloring is counted if exactly one such pair is monochromatic",
+      "id": "one-monochromatic-bond",
+      "lean_fragment": "def HardinA229571Target.mono {n k : ℕ} (f : HardinA229571Target.Cell n k → Fin 4)\n    (e : HardinA229571Target.Edge n k) : Prop :=\n  f (HardinA229571Target.firstCell e) = f (HardinA229571Target.secondCell e)\n\ndef HardinA229571Target.OneDefect {n k : ℕ} (f : HardinA229571Target.Cell n k → Fin 4) : Prop :=\n  ∃! e : HardinA229571Target.Edge n k, HardinA229571Target.mono f e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the colors that appear are first introduced in the order $0,1,2,3$ when the cells are read row by row, from left to right within each row.",
+      "id": "row-major-canonical-count",
+      "lean_fragment": "def HardinA229571Target.normal {n k : ℕ} (f : HardinA229571Target.Cell n k → Fin 4) : Prop :=\n  let word : Fin (n * k) → Fin 4 := fun i => f (finProdFinEquiv.symm i)\n  ∀ i b, b < word i → ∃ j, j < i ∧ word j = b\n\nnoncomputable def HardinA229571Target.count (n k : ℕ) : ℕ :=\n  Nat.card {f : HardinA229571Target.Cell n k → Fin 4 //\n    HardinA229571Target.OneDefect f ∧ HardinA229571Target.normal f}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The boundary is free in both directions, with no wraparound. Color names are normalized by the order of first appearance. Cell positions are distinguished, and unused colors are allowed. The recurrence is an equality in $\\mathbb{Z}$.",
+      "id": "free-boundary-and-integer-domain",
+      "lean_fragment": "inductive HardinA229571Target.Edge (n k : ℕ)\n  | H (i : Fin n) (j : Fin (k - 1))\n  | V (i : Fin (n - 1)) (j : Fin k)\n  | D (i : Fin (n - 1)) (j : Fin (k - 1))\n  | A (i : Fin (n - 1)) (j : Fin (k - 1))\n\ndef HardinA229571Target.lo {n : ℕ} (i : Fin (n - 1)) : Fin n :=\n  ⟨i.val, by omega⟩\n\ndef HardinA229571Target.hi {n : ℕ} (i : Fin (n - 1)) : Fin n :=\n  ⟨i.val + 1, by omega⟩\n\ndef HardinA229571Target.firstCell {n k : ℕ} :\n    HardinA229571Target.Edge n k → HardinA229571Target.Cell n k\n  | .H i j => (i, HardinA229571Target.lo j)\n  | .V i j => (HardinA229571Target.lo i, j)\n  | .D i j => (HardinA229571Target.lo i, HardinA229571Target.lo j)\n  | .A i j => (HardinA229571Target.lo i, HardinA229571Target.hi j)\n\ndef HardinA229571Target.secondCell {n k : ℕ} :\n    HardinA229571Target.Edge n k → HardinA229571Target.Cell n k\n  | .H i j => (i, HardinA229571Target.hi j)\n  | .V i j => (HardinA229571Target.hi i, j)\n  | .D i j => (HardinA229571Target.hi i, HardinA229571Target.hi j)\n  | .A i j => (HardinA229571Target.hi i, HardinA229571Target.lo j)\n\ndef HardinA229571Target.mono {n k : ℕ} (f : HardinA229571Target.Cell n k → Fin 4)\n    (e : HardinA229571Target.Edge n k) : Prop :=\n  f (HardinA229571Target.firstCell e) = f (HardinA229571Target.secondCell e)\n\ndef HardinA229571Target.OneDefect {n k : ℕ} (f : HardinA229571Target.Cell n k → Fin 4) : Prop :=\n  ∃! e : HardinA229571Target.Edge n k, HardinA229571Target.mono f e\n\n/-- In the row-major word, every smaller color has already appeared. -/\ndef HardinA229571Target.normal {n k : ℕ} (f : HardinA229571Target.Cell n k → Fin 4) : Prop :=\n  let word : Fin (n * k) → Fin 4 := fun i => f (finProdFinEquiv.symm i)\n  ∀ i b, b < word i → ∃ j, j < i ∧ word j = b\n\nnoncomputable def HardinA229571Target.count (n k : ℕ) : ℕ :=\n  Nat.card {f : HardinA229571Target.Cell n k → Fin 4 //\n    HardinA229571Target.OneDefect f ∧ HardinA229571Target.normal f}\n\n/-- The empirical sixth-order recurrence of OEIS A229571. -/\ndef wishpool_target_prop : Prop :=\n  let a : ℕ → ℤ := fun m => (HardinA229571Target.count m m : ℤ)\n  ∀ n : ℕ, 9 ≤ n →\n    a n = 9 * a (n - 1) - 33 * a (n - 2) + 63 * a (n - 3)\n      - 66 * a (n - 4) + 36 * a (n - 5) - 8 * a (n - 6)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following recurrence hold for every integer $n\\ge 9$?\n\n$$\n\\begin{aligned}\na(n)={}&9a(n-1)-33a(n-2)+63a(n-3)\\\\\n      &-66a(n-4)+36a(n-5)-8a(n-6).\n\\end{aligned}\n$$",
+      "id": "universal-six-step-equality",
+      "lean_fragment": "  ∀ n : ℕ, 9 ≤ n →\n    a n = 9 * a (n - 1) - 33 * a (n - 2) + 63 * a (n - 3)\n      - 66 * a (n - 4) + 36 * a (n - 5) - 8 * a (n - 6)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-433a62c09d390813b951fb19d039e1c43fac0057",
+  "reading": {
+    "en": {
+      "contribution": "The question asks whether each count from side length nine onward equals a fixed integer combination of the previous six square counts. The four adjacency directions and the order in which colors first appear specify exactly which colorings contribute.",
+      "credit": "R. H. Hardin registered the counting sequence in 2013. Vaclav Kotesovec proposed the empirical recurrence on 14 February 2014. Trureturing later supplied a formal proof of the full published range.",
+      "motivation": "A monochromatic bond violates the coloring rule for a square king grid. Counting configurations with exactly one such bond up to color renaming shows how their number changes with the side length.",
+      "statement": "Let $a(n)$ count colorings of an $n\\times n$ array with colors $0,1,2,3$. Join horizontally, vertically or diagonally adjacent cells, including both diagonal directions. Count each unordered pair once. A coloring is counted if exactly one such pair is monochromatic and the colors that appear are first introduced in the order $0,1,2,3$ when the cells are read row by row, from left to right within each row.\n\nDoes the following recurrence hold for every integer $n\\ge 9$?\n\n$$\n\\begin{aligned}\na(n)={}&9a(n-1)-33a(n-2)+63a(n-3)\\\\\n      &-66a(n-4)+36a(n-5)-8a(n-6).\n\\end{aligned}\n$$",
+      "title": "Kotesovec’s recurrence for one-defect king-grid colorings (OEIS A229571)"
+    },
+    "zh": {
+      "contribution": "题目问从边长九开始，每一项计数是否等于前六项的固定整数线性组合。四种邻接方向和颜色首次出现的顺序共同确定参与计数的着色。",
+      "credit": "哈丁于二〇一三年登记这一计数数列。科特索韦茨于二〇一四年二月十四日提出经验递推。Trureturing 后来给出了覆盖原题完整范围的形式化证明。",
+      "motivation": "在王步方格的四着色中，同色相邻格对构成缺陷。把颜色重命名后等价的着色合并，便可考察恰有一处缺陷的配置数如何随方阵边长变化。",
+      "statement": "令 $a(n)$ 为用颜色 $0,1,2,3$ 给 $n\\times n$ 方格阵列着色的计数。连接横向、纵向或沿任一对角线方向相邻的格子，每对相邻格子只计一次。只计恰有一对相邻格子同色的着色。按从上到下逐行、行内从左到右的顺序读取格子时，实际用到的颜色须按 $0,1,2,3$ 的顺序依次首次出现。\n\n对每个整数 $n\\ge 9$，下列递推是否成立？\n\n$$\n\\begin{aligned}\na(n)={}&9a(n-1)-33a(n-2)+63a(n-3)\\\\\n      &-66a(n-4)+36a(n-5)-8a(n-6).\n\\end{aligned}\n$$",
+      "title": "Kotesovec 关于恰有一个缺陷的王步方格着色数的递推猜想（OEIS A229571）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-123010-E226-kotesovec-a229571-one-defect-king-grid-recurrence",
+  "review_scope": {
+    "boundary_cases": "Finite edge indices enforce the free boundary on all sides. At side nine, all six earlier indices are valid and the smallest is three.",
+    "correspondence": {
+      "conclusion": "The square count equals the prescribed signed integer combination of its six immediately preceding square counts.",
+      "correspondence": "The grid, palette, adjacency, exact defect count, first appearances, all six signed terms and the inclusive lower bound agree across the original, frozen statement and Lean proposition.",
+      "definitions": "Cells are distinct positions. Four finite edge families realize the four free-boundary king adjacencies. The filters retain exactly one monochromatic bond and impose canonical row-major first appearances.",
+      "hypotheses": "Each side length is a natural at least nine. Colors belong to the four available labels, with their first appearances ordered and unused labels permitted.",
+      "reviewer": "site-review-UcqGJkhUzrgAWuMmO2sIzPzAFmRYt6p16WYk_gu8o_0",
+      "scope": "The target asks the empirical diagonal recurrence of A229571. The independently stated fixed-width recurrences belong to A229578 and its companion sources. The frozen target carries the positive proposition.",
+      "source_statement": "The original OEIS entry defines a literal count of canonical square colorings with one mistake and prints a single empirical recurrence from side length nine."
+    },
+    "dependencies": "The target uses Mathlib finite types, finite product indexing, cardinality and integer arithmetic. The pinned Trureturing theorem is a separate proof reference.",
+    "domains": "The grid is a finite product and a coloring is a finite function with four possible labels. Counting takes a natural cardinality. Recurrence arithmetic uses integer casts of the counts.",
+    "nonvacuity": "The lower bound allows the concrete instance at side nine. The OEIS table gives a positive ninth count, and the recurrence requires every later side length as well.",
+    "preparer": "site-publication-433a62c09d390813b951fb19d039e1c43fac0057",
+    "reviewer": "site-review-UcqGJkhUzrgAWuMmO2sIzPzAFmRYt6p16WYk_gu8o_0",
+    "source_sha256": "44ff0107d66acd435679e2a028ef60d4a71a6f3e0197ba1192cb55dc37833304",
+    "target_digest": "19a0195c5299da54d64c4c8413001cc914494e2a93ccd26ba5e8e38b953af209"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vaclav Kotesovec"
+    ],
+    "locator": "OEIS A229571, FORMULA (%F), the line beginning “Empirical (for n>=9)” credited to Vaclav Kotesovec on 14 February 2014. NAME (%N) defines the arrays and color order, and COMMENTS (%C) identifies the diagonal of A229578.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin registered the counting sequence in 2013. Vaclav Kotesovec contributed the empirical recurrence on 14 February 2014. TrureTuring issue #30641 registers the same assertion. The pinned Lean declaration HardinA229571.result proves it for the literal count at every n ≥ 9.",
+    "revision": "433a62c09d390813b951fb19d039e1c43fac0057",
+    "sha256": "44ff0107d66acd435679e2a028ef60d4a71a6f3e0197ba1192cb55dc37833304"
+  },
+  "source_digest": "44ff0107d66acd435679e2a028ef60d4a71a6f3e0197ba1192cb55dc37833304",
+  "sources": {
+    "README.md": {
+      "sha256": "44ff0107d66acd435679e2a028ef60d4a71a6f3e0197ba1192cb55dc37833304"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev HardinA229571Target.Cell (n k : ℕ) := Fin n × Fin k\n\n/-- The four kinds of bonds, each indexed once. The boundary is free. -/\ninductive HardinA229571Target.Edge (n k : ℕ)\n  | H (i : Fin n) (j : Fin (k - 1))\n  | V (i : Fin (n - 1)) (j : Fin k)\n  | D (i : Fin (n - 1)) (j : Fin (k - 1))\n  | A (i : Fin (n - 1)) (j : Fin (k - 1))\n\ndef HardinA229571Target.lo {n : ℕ} (i : Fin (n - 1)) : Fin n :=\n  ⟨i.val, by omega⟩\n\ndef HardinA229571Target.hi {n : ℕ} (i : Fin (n - 1)) : Fin n :=\n  ⟨i.val + 1, by omega⟩\n\ndef HardinA229571Target.firstCell {n k : ℕ} :\n    HardinA229571Target.Edge n k → HardinA229571Target.Cell n k\n  | .H i j => (i, HardinA229571Target.lo j)\n  | .V i j => (HardinA229571Target.lo i, j)\n  | .D i j => (HardinA229571Target.lo i, HardinA229571Target.lo j)\n  | .A i j => (HardinA229571Target.lo i, HardinA229571Target.hi j)\n\ndef HardinA229571Target.secondCell {n k : ℕ} :\n    HardinA229571Target.Edge n k → HardinA229571Target.Cell n k\n  | .H i j => (i, HardinA229571Target.hi j)\n  | .V i j => (HardinA229571Target.hi i, j)\n  | .D i j => (HardinA229571Target.hi i, HardinA229571Target.hi j)\n  | .A i j => (HardinA229571Target.hi i, HardinA229571Target.lo j)\n\ndef HardinA229571Target.mono {n k : ℕ} (f : HardinA229571Target.Cell n k → Fin 4)\n    (e : HardinA229571Target.Edge n k) : Prop :=\n  f (HardinA229571Target.firstCell e) = f (HardinA229571Target.secondCell e)\n\ndef HardinA229571Target.OneDefect {n k : ℕ} (f : HardinA229571Target.Cell n k → Fin 4) : Prop :=\n  ∃! e : HardinA229571Target.Edge n k, HardinA229571Target.mono f e\n\n/-- In the row-major word, every smaller color has already appeared. -/\ndef HardinA229571Target.normal {n k : ℕ} (f : HardinA229571Target.Cell n k → Fin 4) : Prop :=\n  let word : Fin (n * k) → Fin 4 := fun i => f (finProdFinEquiv.symm i)\n  ∀ i b, b < word i → ∃ j, j < i ∧ word j = b\n\nnoncomputable def HardinA229571Target.count (n k : ℕ) : ℕ :=\n  Nat.card {f : HardinA229571Target.Cell n k → Fin 4 //\n    HardinA229571Target.OneDefect f ∧ HardinA229571Target.normal f}\n\n/-- The empirical sixth-order recurrence of OEIS A229571. -/\ndef wishpool_target_prop : Prop :=\n  let a : ℕ → ℤ := fun m => (HardinA229571Target.count m m : ℤ)\n  ∀ n : ℕ, 9 ≤ n →\n    a n = 9 * a (n - 1) - 33 * a (n - 2) + 63 * a (n - 3)\n      - 66 * a (n - 4) + 36 * a (n - 5) - 8 * a (n - 6)\n",
+    "state": "preparing",
+    "target_digest": "19a0195c5299da54d64c4c8413001cc914494e2a93ccd26ba5e8e38b953af209"
+  },
+  "target_id": "proposition"
+}
